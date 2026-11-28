@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Quarry — Calculus Practice</title>
+  <meta name="description" content="Offline practice for derivatives and antiderivatives: 4 levels, 800 multiple-choice questions with worked solutions.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== Background landscape (drawn by pixels.js, original artwork) ===== -->
+  <div class="scene" aria-hidden="true" data-scene></div>
+
+  <main id="app">
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true">🔊</button>
+
+    <!-- ===== Home ===== -->
+    <section id="screen-home" class="screen">
+      <div class="hero">
+        <div class="hero-char hero-pix" data-char="pix" data-hello="Hi! I'm Pix. Let's dig into some calculus!"><span class="say">Hi, I'm Pix!</span></div>
+        <header class="logo" role="banner">
+          <h1 class="logo-main"><span class="sr">Pixel Quarry</span><span data-ptext="Pixel" data-pstyle="logo" aria-hidden="true"></span><span data-ptext="Quarry" data-pstyle="logo" aria-hidden="true"></span></h1>
+          <span class="logo-sub">dig into calculus</span>
+        </header>
+        <div class="hero-char hero-moss" data-char="moss" data-hello="Hello! I'm Moss. I love antiderivatives!"><span class="say">I'm Moss!</span></div>
+      </div>
+      <p class="intro">Pick your quarry. Four levels each. Five choices, three tries, and the full solution every time.</p>
+      <div class="modes">
+        <button class="mode-card grass" data-mode="deriv">
+          <span class="mode-glyph" aria-hidden="true">d/dx</span>
+          <span class="mode-coach" data-char="pix"></span>
+          <span class="mode-name" data-ptext="Derivatives"></span>
+          <span class="mode-sub">Rates of change · 400 questions · Coach Pix</span>
+        </button>
+        <button class="mode-card cave" data-mode="anti">
+          <span class="mode-glyph" aria-hidden="true">∫</span>
+          <span class="mode-coach" data-char="moss"></span>
+          <span class="mode-name" data-ptext="Antiderivatives"></span>
+          <span class="mode-sub">Undo the derivative · 400 questions · Coach Moss</span>
+        </button>
+      </div>
+      <div class="download-row" id="download-row">
+        <a class="btn download" href="pixel-quarry.zip" download>⬇ Download for offline use</a>
+        <span class="download-note">Unzip it, then double-click <b>index.html</b>. No internet needed.</span>
+      </div>
+      <p class="foot">Works offline · progress saved on this device · tap a character to say hi · <a href="tests.html">answer-key tests</a></p>
+    </section>
+
+    <!-- ===== Level select ===== -->
+    <section id="screen-level" class="screen" hidden>
+      <div class="topbar">
+        <button class="btn ghost" data-go="home">← Back</button>
+        <h2 class="section-title" id="level-title">Derivatives</h2>
+      </div>
+      <div class="guide">
+        <div class="guide-char" data-char="ember" data-hello="Hi, I'm Ember! Pick a level and let's go!"></div>
+        <p class="bubble guide-say" id="guide-say">Pick a level!</p>
+      </div>
+      <div class="levels" id="levels"></div>
+      <div class="length">
+        <span class="length-label">Round length</span>
+        <div class="chips" role="radiogroup" aria-label="Questions per round" id="chips">
+          <button class="chip" role="radio" data-len="10">10</button>
+          <button class="chip" role="radio" data-len="20">20</button>
+          <button class="chip" role="radio" data-len="50">50</button>
+          <button class="chip" role="radio" data-len="100">All 100</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quiz ===== -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="hud">
+        <button class="btn ghost small" id="quit">✕ Quit</button>
+        <div class="hud-mid">
+          <span class="hud-mode" id="hud-mode"></span>
+          <span class="hud-count" id="hud-count"></span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-score" id="hud-score">0 pts</span>
+          <span class="tries" id="tries" aria-label="Tries left"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+
+      <article class="card q-card">
+        <div class="q-topic" id="q-topic"></div>
+        <div class="q-prompt" id="q-prompt"></div>
+        <div class="q-expr m" id="q-expr"></div>
+      </article>
+
+      <div class="options" id="options"></div>
+
+      <div class="coach-row">
+        <div class="coach">
+          <div class="coach-sprite" id="coach"></div>
+          <span class="coach-name" id="coach-name">Coach</span>
+        </div>
+        <div class="bubble feedback" id="feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <article class="card solution" id="solution" hidden>
+        <h3>Worked solution</h3>
+        <ol id="steps"></ol>
+      </article>
+      <div class="next-row"><button class="btn primary" id="next" hidden>Next →</button></div>
+      <p class="keys-hint">Keys: <kbd>1</kbd>–<kbd>5</kbd> to answer · <kbd>Enter</kbd> for next</p>
+    </section>
+
+    <!-- ===== Summary ===== -->
+    <section id="screen-summary" class="screen" hidden>
+      <div class="card summary">
+        <div class="party" id="party">
+          <span data-char="pix"></span><span data-char="ember"></span><span data-char="moss"></span>
+        </div>
+        <div class="sum-label">Round complete</div>
+        <div class="rank" id="rank"></div>
+        <p class="bubble sum-say" id="sum-say"></p>
+        <div class="sum-score" id="sum-score"></div>
+        <div class="stats" id="stats"></div>
+        <div class="sum-best" id="sum-best"></div>
+        <div class="sum-actions">
+          <button class="btn primary" id="again">Play again</button>
+          <button class="btn" data-go="level">Levels</button>
+          <button class="btn ghost" data-go="home">Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="pixels.js"></script>
+  <script src="sound.js"></script>
+  <script src="problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Quarry — Answer Key Tests</title>
+  <style>
+    body { margin: 0; padding: 24px 16px; background: #2a2d32; color: #fff; font-family: system-ui, "Segoe UI", sans-serif; }
+    header { display: flex; align-items: flex-end; gap: 22px; margin-bottom: 14px; }
+    .char { --px: 4px; line-height: 0; display: inline-block; }
+    .char-body { display: inline-block; position: relative; }
+    .char-pix .char-body { margin-right: calc(7 * var(--px)); }
+    .char-pix .tool { position: absolute; left: calc(11 * var(--px)); top: calc(7 * var(--px)); transform-origin: 50% 100%; transform: rotate(25deg); }
+    .sparks { display: none; }
+    h1 { font-weight: 400; font-size: clamp(24px, 6vw, 40px); line-height: 1; margin: 0 0 8px; }
+    .say { display: inline-block; background: #fff; color: #1d1f24; font-family: "Lucida Console", Consolas, monospace; font-weight: 700; padding: 6px 12px; box-shadow: 0 0 0 3px #16171a; }
+    p { color: #c9ced6; max-width: 760px; }
+    pre { white-space: pre-wrap; background: #1f2226; box-shadow: 0 0 0 3px #16171a; padding: 16px; font-size: 14px; line-height: 1.5; max-width: 1000px; }
+    .good { border-left: 6px solid #7dff5a; } .bad { border-left: 6px solid #ff5a4e; }
+    a { color: #ffd23f; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div data-char="pix"></div>
+    <div>
+      <h1 data-ptext="Answer key tests"></h1>
+      <span class="say">Checking every answer key!</span>
+    </div>
+  </header>
+  <p>Checks all 800 questions: correct answers are verified numerically, every wrong choice is confirmed to be really wrong, and every level has exactly 100 unique questions. <a href="index.html">← Back to the site</a></p>
+  <pre id="out">Running…</pre>
+  <script src="pixels.js"></script>
+  <script src="problems.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>
